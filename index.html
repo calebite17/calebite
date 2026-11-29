@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c45">
+<title>Calebite — Connect. Share. Belong.</title>
+<style>
+:root {
+  --green:#087c45;
+  --dark:#075b35;
+  --light:#e9f7ef;
+  --white:#fff;
+  --bg:#f4f7f5;
+  --text:#17251d;
+  --muted:#77847c;
+  --border:#e7ede9;
+  --shadow:0 5px 22px rgba(20,60,35,.07);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{
+ height:68px;background:white;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;position:sticky;top:0;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;
+ font-weight:900;color:var(--green);letter-spacing:-1px}
+.logo{
+ width:39px;height:39px;border-radius:12px;background:var(--green);
+ color:white;display:grid;place-items:center;font-weight:900;font-size:25px;
+}
+.search{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:25px;padding:11px 17px;width:min(330px,35vw);outline:none;
+}
+.top-actions{display:flex;gap:10px;align-items:center}
+.round{
+ border:0;background:var(--light);color:var(--green);
+ width:40px;height:40px;border-radius:50%;font-size:19px;
+}
+.avatar{
+ width:38px;height:38px;border-radius:50%;background:#d6eee0;
+ display:grid;place-items:center;color:var(--green);font-weight:bold;
+}
+.layout{
+ max-width:1250px;margin:25px auto;padding:0 18px;
+ display:grid;grid-template-columns:230px minmax(0,620px) 260px;
+ gap:22px;
+}
+.panel,.post,.composer,.stories{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;box-shadow:var(--shadow);
+}
+.sidebar{height:max-content;padding:17px;position:sticky;top:85px}
+.profile-mini{display:flex;align-items:center;gap:10px;padding:8px 3px 18px;
+ border-bottom:1px solid var(--border)}
+.profile-mini strong{display:block;font-size:14px}
+.profile-mini small{color:var(--muted)}
+.nav{margin-top:12px;display:grid;gap:5px}
+.nav button{
+ border:0;background:transparent;text-align:left;padding:12px;
+ border-radius:10px;color:#46534b;font-weight:600;
+}
+.nav button.active,.nav button:hover{background:var(--light);color:var(--green)}
+.nav span{margin-right:12px;font-size:19px}
+.section-title{font-size:17px;font-weight:800;margin:0}
+.stories{padding:17px;margin-bottom:17px}
+.story-list{display:flex;gap:13px;overflow-x:auto;padding-top:15px}
+.story{text-align:center;min-width:65px;font-size:12px;color:var(--muted)}
+.story-ring{
+ width:57px;height:57px;margin:auto auto 7px;border-radius:50%;
+ padding:3px;border:3px solid #12a65b;
+}
+.story-face{
+ width:100%;height:100%;border-radius:50%;background:#d9f1e3;
+ display:grid;place-items:center;font-size:22px;
+}
+.add-story{border-color:#d5e4da}
+.composer{padding:17px;margin-bottom:17px}
+.composer-top{display:flex;gap:12px;align-items:center}
+.composer input{
+ flex:1;border:0;background:var(--bg);border-radius:25px;
+ padding:14px;outline:none;min-width:0;
+}
+.composer-bottom{display:flex;justify-content:space-between;
+ align-items:center;border-top:1px solid var(--border);margin-top:15px;padding-top:12px}
+.tool{border:0;background:white;color:#59675e;padding:8px 5px;font-size:13px}
+.primary{
+ background:var(--green);color:white;border:0;border-radius:25px;
+ padding:10px 20px;font-weight:700;
+}
+.primary:hover{background:var(--dark)}
+.post{padding:18px;margin-bottom:17px}
+.post-head{display:flex;align-items:center;gap:11px}
+.post-name{font-weight:800;font-size:14px}
+.post-time{font-size:12px;color:var(--muted);margin-top:4px}
+.more{margin-left:auto;border:0;background:white;font-size:22px;color:var(--muted)}
+.post-text{line-height:1.65;font-size:14px;margin:17px 0}
+.post-art{
+ min-height:170px;border-radius:13px;
+ background:linear-gradient(135deg,#087c45,#20b86a);
+ color:white;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:25px;
+}
+.post-art strong{font-size:30px}
+.post-art p{margin-bottom:0}
+.post-stats{color:var(--muted);font-size:12px;padding:13px 0;
+ border-bottom:1px solid var(--border)}
+.post-actions{display:flex;justify-content:space-around;padding-top:11px}
+.post-actions button{background:white;border:0;color:#647168;font-weight:600}
+.post-actions button.liked{color:var(--green)}
+.right-panel{padding:18px;height:max-content}
+.right-panel h3{margin:0 0 15px;font-size:16px}
+.suggestion{display:flex;align-items:center;gap:9px;margin:15px 0}
+.suggestion div:nth-child(2){flex:1}
+.suggestion strong{font-size:12px;display:block}
+.suggestion small{font-size:11px;color:var(--muted)}
+.follow{background:var(--light);color:var(--green);border:0;
+ padding:7px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+.notice{font-size:13px;color:var(--muted);line-height:1.6}
+footer{color:#99a49d;font-size:11px;line-height:2;margin-top:22px}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+.mobile-nav{display:none}
+@media(max-width:950px){
+ .layout{grid-template-columns:190px minmax(0,1fr)}
+ .right-column{display:none}
+}
+@media(max-width:650px){
+ .topbar{height:60px;padding:0 14px}
+ .brand{font-size:22px}
+ .search{display:none}
+ .layout{display:block;margin:12px auto;padding:0 10px}
+ .left-column{display:none}
+ .mobile-nav{
+  display:flex;position:fixed;bottom:0;left:0;right:0;
+  background:white;border-top:1px solid var(--border);
+  justify-content:space-around;padding:10px 4px;
+  z-index:20;
+ }
+ .mobile-nav button{border:0;background:white;color:#647168;font-size:11px}
+ .mobile-nav span{display:block;font-size:21px;margin-bottom:3px}
+ .stories,.composer,.post{border-radius:14px}
+ .post{padding:14px}
+ .composer{padding:13px}
+ .top-actions{gap:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="brand"><div class="logo">C</div>calebite</div>
+ <input class="search" id="search" placeholder="Search Calebite...">
+ <div class="top-actions">
+  <button class="round" onclick="showPage('Notifications')">♧</button>
+  <button class="round" onclick="showPage('Messages')">✉</button>
+  <div class="avatar">C</div>
+ </div>
+</header>
+
+<div class="layout">
+ <aside class="left-column">
+  <div class="panel sidebar">
+   <div class="profile-mini">
+    <div class="avatar">C</div>
+    <div><strong>Welcome to Calebite</strong><small>Your social space</small></div>
+   </div>
+   <nav class="nav">
+    <button class="active" onclick="showPage('Home',this)"><span>⌂</span>Home</button>
+    <button onclick="showPage('Explore',this)"><span>⌕</span>Explore</button>
+    <button onclick="showPage('Friends',this)"><span>♧</span>Friends</button>
+    <button onclick="showPage('Messages',this)"><span>✉</span>Messages</button>
+    <button onclick="showPage('Notifications',this)"><span>♧</span>Notifications</button>
+    <button onclick="showPage('Profile',this)"><span>◉</span>My Profile</button>
+    <button onclick="showPage('Saved',this)"><span>☆</span>Saved posts</button>
+   </nav>
+  </div>
+ </aside>
+
+ <main>
+  <div id="homePage">
+   <section class="stories">
+    <h3 class="section-title">Stories</h3>
+    <div class="story-list">
+     <div class="story" onclick="alert('Story creation will be connected soon!')">
+      <div class="story-ring add-story"><div class="story-face">＋</div></div>
+      Add story
+     </div>
+     <div class="story"><div class="story-ring"><div class="story-face">😊</div></div>Caleb</div>
+     <div class="story"><div class="story-ring"><div class="story-face">🌻</div></div>Friends</div>
+     <div class="story"><div class="story-ring"><div class="story-face">🎧</div></div>Music</div>
+     <div class="story"><div class="story-ring"><div class="story-face">🌍</div></div>World</div>
+    </div>
+   </section>
+
+   <section class="composer">
+    <div class="composer-top">
+     <div class="avatar">C</div>
+     <input id="postInput" placeholder="What's happening today?">
+    </div>
+    <div class="composer-bottom">
+     <button class="tool" onclick="document.getElementById('postInput').focus()">▧ Photo</button>
+     <button class="tool" onclick="document.getElementById('postInput').focus()">☺ Feeling</button>
+     <button class="primary" onclick="createPost()">Post ↗</button>
+    </div>
+   </section>
+
+   <div id="feed">
+    <article class="post">
+     <div class="post-head">
+      <div class="avatar">C</div>
+      <div><div class="post-name">Calebite Community</div>
+       <div class="post-time">Welcome · Official post</div></div>
+      <button class="more">•••</button>
+     </div>
+     <div class="post-text">
+      Welcome to <b>Calebite!</b> 💚 A new place to connect, share your moments,
+      discover people and build meaningful friendships.
+      <br><br>We are happy to have you here. This is your community!
+     </div>
+     <div class="post-art">
+      <strong>CALEBITE</strong>
+      <p>Connect. Share. Belong. 💚</p>
+     </div>
+     <div class="post-stats"><span class="likes-count">12</span> people like this · 3 comments</div>
+     <div class="post-actions">
+      <button onclick="likePost(this)">♡ Like</button>
+      <button onclick="commentPost()">♧ Comment</button>
+      <button onclick="sharePost()">↗ Share</button>
+     </div>
+    </article>
+   </div>
+  </div>
+  <div id="otherPage" style="display:none" class="panel empty">
+   <div style="font-size:40px;color:#087c45">✦</div>
+   <h2 id="pageTitle">Welcome</h2>
+   <p id="pageDescription">Your Calebite experience starts here.</p>
+   <button class="primary" onclick="showPage('Home')">Back to Home</button>
+  </div>
+ </main>
+
+ <aside class="right-column">
+  <div class="panel right-panel">
+   <h3>People you may know</h3>
+   <div class="suggestion"><div class="avatar">J</div>
+    <div><strong>James Okoro</strong><small>Suggested for you</small></div>
+    <button class="follow" onclick="follow(this)">Follow</button>
+   </div>
+   <div class="suggestion"><div class="avatar">A</div>
+    <div><strong>Anna Grace</strong><small>Suggested for you</small></div>
+    <button class="follow" onclick="follow(this)">Follow</button>
+   </div>
+   <div class="suggestion"><div class="avatar">D</div>
+    <div><strong>David Mark</strong><small>Suggested for you</small></div>
+    <button class="follow" onclick="follow(this)">Follow</button>
+   </div>
+   <hr style="border:0;border-top:1px solid #e7ede9;margin:20px 0">
+   <h3>About Calebite</h3>
+   <p class="notice">A fresh social world for people to connect, express themselves and belong.</p>
+   <footer>About · Privacy · Terms · Help<br>© 2026 Calebite</footer>
+  </div>
+ </aside>
+</div>
+
+<nav class="mobile-nav">
+ <button onclick="showPage('Home')"><span>⌂</span>Home</button>
+ <button onclick="showPage('Explore')"><span>⌕</span>Explore</button>
+ <button onclick="document.getElementById('postInput').focus();showPage('Home')"><span>＋</span>Create</button>
+ <button onclick="showPage('Notifications')"><span>♧</span>Alerts</button>
+ <button onclick="showPage('Profile')"><span>◉</span>Profile</button>
+</nav>
+
+<script>
+function createPost(){
+ const input=document.getElementById('postInput');
+ const value=input.value.trim();
+ if(!value){alert('Please write something first.');return;}
+ const post=document.createElement('article');
+ post.className='post';
+ const head=document.createElement('div');
+ head.className='post-head';
+ head.innerHTML='<div class="avatar">C</div><div><div class="post-name">You</div><div class="post-time">Just now</div></div>';
+ const text=document.createElement('div');
+ text.className='post-text';
+ text.textContent=value;
+ const stats=document.createElement('div');
+ stats.className='post-stats';
+ stats.textContent='0 people like this';
+ const actions=document.createElement('div');
+ actions.className='post-actions';
+ actions.innerHTML='<button onclick="likePost(this)">♡ Like</button><button onclick="commentPost()">♧ Comment</button><button onclick="sharePost()">↗ Share</button>';
+ post.append(head,text,stats,actions);
+ document.getElementById('feed').prepend(post);
+ input.value='';
+}
+function likePost(button){
+ button.classList.toggle('liked');
+ button.innerHTML=button.classList.contains('liked')?'♥ Liked':'♡ Like';
+ const post=button.closest('.post');
+ const count=post.querySelector('.likes-count');
+ if(count)count.textContent=Number(count.textContent)+(button.classList.contains('liked')?1:-1);
+}
+function commentPost(){
+ const comment=prompt('Write your comment:');
+ if(comment&&comment.trim())alert('Comment received: '+comment);
+}
+function sharePost(){
+ if(navigator.share){
+ navigator.share({title:'Calebite',text:'Join me on Calebite!'});
+ }else{
+ alert('Share Calebite with your friends!');
+ }
+}
+function follow(button){
+ button.textContent=button.textContent==='Follow'?'Following':'Follow';
+}
+function showPage(page,button){
+ document.getElementById('homePage').style.display=page==='Home'?'block':'none';
+ document.getElementById('otherPage').style.display=page==='Home'?'none':'block';
+ document.getElementById('pageTitle').textContent=page;
+ const descriptions={
+ Explore:'Discover new people and communities on Calebite.',
+ Friends:'Your friends and connections will appear here.',
+ Messages:'Your private conversations will appear here.',
+ Notifications:'Your latest notifications will appear here.',
+ Profile:'Your personal Calebite profile.',
+ Saved:'Your saved posts will appear here.'
+ };
+ document.getElementById('pageDescription').textContent=descriptions[page]||'Welcome to Calebite.';
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+document.getElementById('search').addEventListener('keydown',function(e){
+ if(e.key==='Enter')alert('Search for: '+this.value+' (search service will be connected soon)');
+});
+</script>
+</body>
+</html>
